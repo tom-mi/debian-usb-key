@@ -1,0 +1,16 @@
+#!/bin/bash
+
+set -eu
+
+PROFILE=$1
+
+mkdir -p profiles/${PROFILE}
+
+docker run \
+  -ti \
+  --rm \
+  -v "$(pwd)/profiles/${PROFILE}":/build \
+  debian-usb-key-builder \
+  lb config
+
+
