@@ -1,5 +1,5 @@
 .idea
-/.build
-/cache/
+/build
+/build_cache
 /chroot/
 /.lock

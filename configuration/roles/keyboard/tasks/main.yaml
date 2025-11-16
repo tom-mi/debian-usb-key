@@ -1,0 +1,15 @@
+- name: create keyboard configuration directory
+  file:
+    dest: '{{ root }}/etc/default'
+    state: directory
+
+- name: set keyboard layout
+  lineinfile:
+    line: '{{ item.key }}="{{ item.value }}"'
+    regexp: '^{{ item.key }}='
+    path: '{{ root }}/etc/default/keyboard'
+    create: yes
+  with_dict:
+    XKBLAYOUT: us,de
+    XKBVARIANT: dvp,
+    XKBOPTIONS: grp:alt_shift_toggle

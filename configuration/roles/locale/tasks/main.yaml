@@ -1,0 +1,26 @@
+#echo "d-i debian-installer/locale string en_US" \
+#         >> config/includes.installer/preseed.cfg
+
+- name: set locale to en_DK.UTF-8
+  lineinfile:
+    line: 'd-i debian-installer/locale string en_DK.UTF-8'
+    dest: '{{ build_root }}/config/preseed/preseed.cfg.chroot'
+    create: yes
+    state: present
+
+- name: set supported locales
+  lineinfile:
+    line: 'd-i localechooser/supported-locales multiselect en_DK.UTF-8, en_US.UTF-8'
+    dest: '{{ build_root }}/config/preseed/preseed.cfg.chroot'
+    create: yes
+    state: present
+
+#- name: enable locales
+#  lineinfile:
+#    line: {{ item }}
+#    dest: '{{ rootfs }}/etc/locale.gen'
+#    create: yes
+#    state: present
+#  loop:
+#    - 'en_DK.UTF-8 UTF-8'
+#    - 'en_US.UTF-8 UTF-8'
