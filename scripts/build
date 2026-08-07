@@ -7,21 +7,16 @@ if [[ "$EUID" -ne 0 ]]; then
   exit 1
 fi
 
-# delete all folders in build/ except cache
-find build/ -mindepth 1 -maxdepth 1 ! -name cache -exec rm -rf {} +
+PROFILE=${1:-default}
 
 mkdir -p build/cache
 
-docker run \
-  --privileged \
-  --rm \
-  -v "$(pwd)/build":/build \
-  debian-usb-key-builder \
-  lb config
+# delete all folders in build/ except cache
+find build/ -mindepth 1 -maxdepth 1 ! -name cache -exec rm -rf {} +
 
-cd configuration
-ansible-playbook --connection local configure.yaml
-cd ..
+
+# copy all config files
+cp -r profiles/${PROFILE}/* build/
 
 docker run \
   --privileged \

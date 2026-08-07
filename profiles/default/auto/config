@@ -1,0 +1,36 @@
+#!/bin/sh
+
+LOCALES="en_DK.UTF-8"
+KEYBOARD_LAYOUTS="us,de"
+KEYBOARD_VARIANTS="dvp,"
+KEYBOARD_OPTIONS="grp:alt_shift_toggle"
+HOSTNAME=live
+USERNAME=tommi
+
+
+BOOTAPPEND="boot=live"
+BOOTAPPEND="${BOOTAPPEND} locales=$LOCALES"
+BOOTAPPEND="${BOOTAPPEND} keyboard-layouts=$KEYBOARD_LAYOUTS"
+BOOTAPPEND="${BOOTAPPEND} keyboard-variants=$KEYBOARD_VARIANTS"
+BOOTAPPEND="${BOOTAPPEND} keyboard-options=$KEYBOARD_OPTIONS"
+BOOTAPPEND="${BOOTAPPEND} hostname=$HOSTNAME"
+BOOTAPPEND="${BOOTAPPEND} username=$USERNAME"
+BOOTAPPEND="${BOOTAPPEND} splash"
+
+set -e
+lb config noauto \
+    --mode debian \
+    --architectures amd64 \
+    --debian-installer live \
+    --archive-areas "main contrib non-free" \
+    --apt-indices false \
+    --memtest none \
+    --distribution trixie \
+    --compression lzip \
+    --chroot-squashfs-compression-type zstd \
+    --system live \
+    --backports true \
+    --bootappend-live "${BOOTAPPEND}" \
+    --mirror-bootstrap http://deb.debian.org/debian/ \
+    --mirror-binary http://deb.debian.org/debian/ \
+    "${@}"

@@ -1,5 +1,0 @@
-- hosts: default
-  roles:
-    - keyboard
-    - locale
-    - basic-tools

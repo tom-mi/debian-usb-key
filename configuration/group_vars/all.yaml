@@ -1,2 +1,0 @@
-build_root: '{{ playbook_dir }}/../build'
-root: '{{ build_root }}/config/includes.chroot'

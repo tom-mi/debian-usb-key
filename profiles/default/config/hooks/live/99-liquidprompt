@@ -1,0 +1,5 @@
+#!/bin/sh
+
+set -e
+
+echo "liquidprompt_activate" >> /etc/skel/.bashrc
