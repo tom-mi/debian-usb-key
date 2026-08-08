@@ -2,11 +2,15 @@ ack-grep
 bash-completion
 bwm-ng
 console-setup
+cryptsetup
 curl
 dnsutils
 gdisk
 htop
 locate
+lvm2
 nmap
+tealdeer
 tree
 vim
+wget
